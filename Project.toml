@@ -1,9 +1,23 @@
 name = "session_5_2"
 uuid = "a7d2923b-a600-48bb-b045-1976fc12c1ce"
-authors = ["Leonardo Bacciottini"]
 version = "1.0.0-DEV"
+authors = ["Leonardo Bacciottini"]
+
+[deps]
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+Gabs = "0eb812ee-a11f-4f5e-b8d4-bb8a44f06f50"
+Graphs = "86223c79-3864-5bf0-83f7-82e725a168b6"
+QuantumClifford = "0525e862-1e90-11e9-3e4d-1b39d7109de1"
+QuantumOptics = "6e0679c1-51ea-5a7c-ac74-d61b76210b0c"
+QuantumSavory = "2de2e421-972c-4cb5-a0c3-999c85908079"
 
 [compat]
+GLMakie = "0.13.12"
+Gabs = "1.3.6"
+Graphs = "1.14.0"
+QuantumClifford = "0.11.5"
+QuantumOptics = "1.2.6"
+QuantumSavory = "0.7.0"
 julia = "1.12.6"
 
 [extras]
