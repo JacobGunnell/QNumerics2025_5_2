@@ -70,6 +70,13 @@ function setup_protocolzoo_repeater_chain(;
     return (; sim, net, consumer)
 end
 
+# Lay the repeater nodes out along a semicircular arc (bulging upward) instead of
+# the default spring layout, which would otherwise render the chain as a line.
+function semicircle_coords(n; radius = max(2.0, 0.7 * (n - 1)))
+    angles = range(Float64(pi), 0.0; length = n)  # node 1 at the left, node n at the right
+    return [Point2f(radius * cos(θ), radius * sin(θ)) for θ in angles]
+end
+
 function record_protocolzoo_repeater_chain!(;
     output_path = joinpath(@__DIR__, "..", "protocolzoo_repeater_chain.mp4"),
     stop_time = 10.0,
@@ -79,8 +86,10 @@ function record_protocolzoo_repeater_chain!(;
 )
     (; sim, net, consumer) = setup_protocolzoo_repeater_chain(; kwargs...)
 
+    registercoords = semicircle_coords(length(net.registers))
+
     fig = Figure(size = (800, 500))
-    _, ax, _, obs = registernetplot_axis(fig[1, 1], net; interactions = false)
+    _, ax, _, obs = registernetplot_axis(fig[1, 1], net; interactions = false, registercoords)
     ax.title = "ProtocolZoo repeater chain"
 
     step_ts = range(0, stop_time; step)
