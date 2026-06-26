@@ -1,6 +1,5 @@
 # Intro to QuantumSavory, part 4: tags and queries
 #
-# Goal for a 10 minute session:
 # - create structured tags;
 # - attach tags to register slots with tag!;
 # - find metadata with query and queryall;
@@ -11,6 +10,7 @@
 # resumable functions. Those are the next layer.
 
 using QuantumSavory
+import QuantumSavory: Tag
 
 ##
 # 1. Tags are small structured classical facts
@@ -25,6 +25,14 @@ ready_tag = Tag(:ready, 2)
 ready_tag[1]
 ready_tag[2]
 
+struct EntangledTag
+    remote_node::Int
+    remote_slot::Int
+end
+Tag(tag::EntangledTag) = Tag(EntangledTag, tag.remote_node, tag.remote_slot)
+
+Tag(EntangledTag(7, 1))
+
 ##
 # 2. tag! publishes metadata on a register slot
 
@@ -37,7 +45,7 @@ id1 = tag!(reg[1], :ready, 10)
 id2 = tag!(reg[2], :ready, 20)
 id3 = tag!(reg[2], :reserved, 20)
 
-id1, id2, id3
+id4 = tag!(reg[3], EntangledTag(7, 1))
 
 ##
 # Tags do not change the quantum state. They are classical metadata about slots.
@@ -46,7 +54,7 @@ observable(reg[1], Z)
 observable(reg[2], X)
 
 ##
-# 3. query finds the first matching tag
+# 3. query finds one matching tag
 
 query(reg, :ready, 10)
 query(reg, :ready, 20)
@@ -94,7 +102,6 @@ queryall(reg, :ready, W; filo = false)
 
 querydelete!(reg, :ready, 20)
 query(reg, :ready, 20)
-queryall(reg, :ready, W)
 
 # Consuming a tag removes only the metadata, not the quantum state.
 
@@ -139,4 +146,3 @@ query(mb, :purify_request, W)
 # - A consumer asks for facts with query or queryall.
 # - A consumer that takes responsibility for a fact uses querydelete!.
 #
-# The next tutorial can add waiting and processes on top of this same API.
